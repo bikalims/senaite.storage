@@ -297,8 +297,8 @@ def post_uninstall(portal_setup):
     retrieve_samples(portal)
 
     # unindex the storage structure
-    # -> makes it disappear in the navigation
     unindex_storage_structure(portal)
+    remove_sidebar_folder(portal)
 
     # uninstall storage workflow settings
     uninstall_workflows(portal)
@@ -453,6 +453,15 @@ def setup_site_structure(portal):
             display_in_nav(obj)
 
     logger.info("Setup site structure [DONE]")
+
+
+def remove_sidebar_folder(portal):
+    """The sidebar looks up root folders directly, bypassing the catalog."""
+    setup = portal.setup
+    folders = setup.getSidebarFolders()
+    if "senaite_storage" in folders:
+        setup.setSidebarFolders(tuple(
+            key for key in folders if key != "senaite_storage"))
 
 
 def display_in_nav(obj):
